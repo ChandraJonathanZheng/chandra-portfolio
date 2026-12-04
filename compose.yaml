@@ -1,0 +1,35 @@
+name: chandra-portfolio
+
+services:
+  app:
+    image: chandra-portfolio:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Portfolio: "Data Source=/app/data/portfolio.db"
+      Portfolio__ContentPath: /app/content/portfolio.json
+    volumes:
+      - portfolio_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  portfolio_data:

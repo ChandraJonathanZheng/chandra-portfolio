@@ -1,0 +1,23 @@
+.site-header__inner {
+  min-height: 6.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.site-header__name {
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-header__role {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  text-align: right;
+}
+@media (max-width: 40rem) {
+  .site-header__inner { min-height: 5.5rem; }
+  .site-header__name { font-size: 0.9375rem; }
+  .site-header__role { display: none; }
+}

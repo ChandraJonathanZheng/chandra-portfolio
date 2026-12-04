@@ -1,0 +1,57 @@
+{
+  "profile": {
+    "name": "Chandra Zheng",
+    "role": "Full-stack developer / Portfolio"
+  },
+  "hero": {
+    "eyebrow": "Thoughtful interfaces. Solid foundations.",
+    "title": "Building useful things, from front to back.",
+    "description": "I’m Chandra, a full-stack developer drawn to clear interfaces, considered architecture, and the details that make software feel simple."
+  },
+  "work": {
+    "title": "Selected work",
+    "label": "Sample projects"
+  },
+  "projects": [
+    {
+      "id": "gather",
+      "name": "Gather",
+      "category": "Concept project",
+      "description": "A calmer place to plan projects and keep a team in sync.",
+      "technologies": ["React", ".NET", "SQLite"],
+      "preview": "gather",
+      "imageUrl": null,
+      "imageAlt": "Gather concept: a clean workspace with Planned and In progress task columns.",
+      "demoUrl": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "forma",
+      "name": "Forma",
+      "category": "Concept project",
+      "description": "A considered storefront, from product discovery to checkout.",
+      "technologies": ["React", ".NET", "SQLite"],
+      "preview": "forma",
+      "imageUrl": null,
+      "imageAlt": "Forma concept: a quiet storefront for everyday ceramic objects.",
+      "demoUrl": null,
+      "sourceUrl": null
+    }
+  ],
+  "about": {
+    "title": "A little about my approach",
+    "description": "I care about the whole experience: how an interface feels, how data moves, and how a codebase grows. I like turning complex problems into software that is clear, dependable, and easy to use.",
+    "skills": ["Frontend development", "Backend systems", "API design"]
+  },
+  "contact": {
+    "title": "Let’s build something considered.",
+    "description": "Have something in mind? Tell me a little about it.",
+    "buttonLabel": "Start a conversation",
+    "email": "",
+    "socials": [],
+    "enableForm": true
+  },
+  "footer": {
+    "note": "Built with care."
+  }
+}

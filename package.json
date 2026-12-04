@@ -1,0 +1,12 @@
+{
+  "name": "chandra-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:design": "npm --prefix frontend run dev:design",
+    "build": "npm --prefix frontend run build"
+  },
+  "engines": { "node": ">=22.12.0" }
+}
