@@ -40,6 +40,15 @@
       "story": []
     }
   ],
+  "experience": {
+    "title": "Experience",
+    "roles": [
+      { "company": "Goonsdesign", "role": "Senior Full Stack Developer", "start": "2025", "end": null },
+      { "company": "Autron", "role": "Tech Lead", "start": "2022", "end": "2025" },
+      { "company": "Intentarget", "role": "Technical Product Manager", "start": "2016", "end": "2017" },
+      { "company": "SNS+", "role": "Backend Engineer", "start": "2014", "end": "2016" }
+    ]
+  },
   "about": {
     "title": "A little about my approach",
     "description": "I care about the whole experience: how an interface feels, how data moves, and how a codebase grows. I like turning complex problems into software that is clear, dependable, and easy to use.",
@@ -48,7 +57,12 @@
   "contact": {
     "title": "Get in touch",
     "email": "",
-    "socials": [],
+    "socials": [
+      { "label": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/zheng.chandra" },
+      { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/chandrazheng/" },
+      { "label": "GitHub", "icon": "github", "url": "https://github.com/ChandraJonathanZheng" },
+      { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/chandrazheng/" }
+    ],
     "enableForm": true
   }
 }

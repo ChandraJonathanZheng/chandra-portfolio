@@ -17,7 +17,9 @@ export type Project = {
   story?: StorySection[];
 };
 
-export type Social = { label: string; url: string };
+export type Social = { label: string; url: string; icon?: string };
+
+export type Role = { company: string; role: string; start: string; /** null while it is the current job. */ end: string | null };
 
 export type ContactContent = {
   title: string;
@@ -32,3 +34,4 @@ export const hero = data.hero;
 export const work = data.work;
 export const projects = data.projects as Project[];
 export const contact = data.contact as ContactContent;
+export const experience = data.experience as { title: string; roles: Role[] };
