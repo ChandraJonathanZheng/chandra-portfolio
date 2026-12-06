@@ -2,6 +2,7 @@ import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Hero } from "@/components/Hero";
 import { Showcase } from "@/components/work/Showcase";
+import { Contact } from "@/components/contact/Contact";
 import { ProjectPage } from "@/components/work/ProjectPage";
 import { scrollToHash, usePath } from "@/lib/router";
 import "./index.css";
@@ -18,6 +19,7 @@ function App() {
     <main>
       <Hero />
       <Showcase />
+      <Contact />
     </main>
   );
 }

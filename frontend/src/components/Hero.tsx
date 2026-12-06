@@ -1,17 +1,9 @@
 import { useEffect, useState } from "react";
 import { Braces, Code2, Database, GitBranch, Globe, Server, Terminal } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { hero, profile } from "@/lib/content";
+import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
-
-/** Everything the page says, in one place. Taken from content/portfolio.json. */
-const site = {
-  name: "Chandra Zheng",
-  firstName: "Chandra",
-  initials: "CZ",
-  headline: "full-stack",
-  script: "developer",
-  description: "I care about clear interfaces and considered architecture.",
-};
 
 /* Tiles that circle the avatar: ring 0 is the inner orbit, ring 1 the outer. */
 const tiles = [
@@ -48,7 +40,7 @@ function Avatar({ className }: { className?: string }) {
         className,
       )}
     >
-      {site.initials}
+      {profile.initials}
     </span>
   );
 }
@@ -75,11 +67,19 @@ export function Hero() {
         </p>
 
         <nav className="glass flex w-full max-w-[620px] items-center justify-between rounded-full py-2 pr-2 pl-2.5">
-          <a href="#top" className="flex items-center gap-3 rounded-full pr-3 text-[#0F1E3D] dark:text-white">
+          <a href="#top" className="flex min-w-0 items-center gap-2.5 rounded-full pr-2 sm:gap-3 sm:pr-3 text-[#0F1E3D] dark:text-white">
             <Avatar className="size-10 text-[14px]" />
-            <span className="text-[15px] font-bold tracking-[0.02em] uppercase sm:text-[17px]">{site.name}</span>
+            <span className="truncate text-[14px] font-bold whitespace-nowrap uppercase sm:text-[17px] sm:tracking-[0.02em]">{profile.name}</span>
           </a>
-          <ThemeToggle className="text-[#0F1E3D] hover:bg-white/30 focus-visible:outline-white dark:text-white" />
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+            <ThemeToggle className="text-[#0F1E3D] hover:bg-white/30 focus-visible:outline-white dark:text-white" />
+            <Link
+              href="/#contact"
+              className="rounded-full bg-[#0F1E3D] px-3.5 py-2.5 text-[15px] sm:px-4 font-semibold text-white transition hover:bg-[#1c3160] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:bg-white dark:text-[#0F1E3D] dark:hover:bg-white/85"
+            >
+              Contact
+            </Link>
+          </div>
         </nav>
 
         <span className="hidden min-w-[72px] md:block" aria-hidden />
@@ -89,13 +89,13 @@ export function Hero() {
       <div id="top" className="relative grid flex-1 items-center gap-10 px-6 pt-10 pb-8 sm:px-14 lg:grid-cols-[1.1fr_1fr] lg:px-20">
         <div className="relative z-10 text-white [text-shadow:0_2px_18px_rgba(15,30,61,0.28)]">
           <p className="mb-2 text-[clamp(20px,2.2vw,30px)] font-medium">
-            Hey, I'm <strong className="font-bold">{site.firstName}</strong>
+            Hey, I'm <strong className="font-bold">{profile.firstName}</strong>
           </p>
           <h1 id="hero-title" className="leading-none">
-            <span className="block text-[clamp(64px,10.5vw,176px)] font-semibold tracking-[-0.055em]">{site.headline}</span>
-            <span className="font-script -mt-[0.18em] block -rotate-3 pl-[18%] text-[clamp(64px,9vw,150px)] font-bold">{site.script}</span>
+            <span className="block text-[clamp(64px,10.5vw,176px)] font-semibold tracking-[-0.055em]">{hero.headline}</span>
+            <span className="font-script -mt-[0.18em] block -rotate-3 pl-[18%] text-[clamp(64px,9vw,150px)] font-bold">{hero.script}</span>
           </h1>
-          <p className="mt-6 max-w-[34ch] text-[clamp(16px,1.5vw,21px)] leading-snug text-white/85">{site.description}</p>
+          <p className="mt-6 max-w-[34ch] text-[clamp(16px,1.5vw,21px)] leading-snug text-white/85">{hero.description}</p>
         </div>
 
         <Orbit />

@@ -1,16 +1,16 @@
 {
   "profile": {
     "name": "Chandra Zheng",
-    "role": "Full-stack developer / Portfolio"
+    "firstName": "Chandra",
+    "initials": "CZ"
   },
   "hero": {
-    "eyebrow": "Thoughtful interfaces. Solid foundations.",
-    "title": "Building useful things, from front to back.",
-    "description": "I’m Chandra, a full-stack developer drawn to clear interfaces, considered architecture, and the details that make software feel simple."
+    "headline": "full-stack",
+    "script": "developer",
+    "description": "I care about clear interfaces and considered architecture."
   },
   "work": {
-    "title": "Selected work",
-    "label": "Sample projects"
+    "title": "Selected work"
   },
   "projects": [
     {
@@ -46,14 +46,9 @@
     "skills": ["Frontend development", "Backend systems", "API design"]
   },
   "contact": {
-    "title": "Let’s build something considered.",
-    "description": "Have something in mind? Tell me a little about it.",
-    "buttonLabel": "Start a conversation",
+    "title": "Get in touch",
     "email": "",
     "socials": [],
     "enableForm": true
-  },
-  "footer": {
-    "note": "Built with care."
   }
 }

@@ -25,7 +25,12 @@ export function ProjectPage({ id }: { id: string }) {
         <Link href="/" className="text-[15px] font-bold tracking-[0.02em] uppercase sm:text-[17px]">
           {profile.name}
         </Link>
-        <ThemeToggle className="justify-self-end hover:bg-[var(--line)] focus-visible:outline-[#2563EB]" />
+        <div className="flex items-center gap-1 justify-self-end">
+          <ThemeToggle className="hover:bg-[var(--line)] focus-visible:outline-[#2563EB]" />
+          <Link href="/#contact" className="px-2 text-[15px] font-medium underline-offset-4 hover:underline">
+            Contact
+          </Link>
+        </div>
       </header>
 
       {project ? (

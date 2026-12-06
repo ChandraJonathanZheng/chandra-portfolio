@@ -17,6 +17,18 @@ export type Project = {
   story?: StorySection[];
 };
 
+export type Social = { label: string; url: string };
+
+export type ContactContent = {
+  title: string;
+  /** Shown as a mailto link when set. */
+  email: string;
+  socials: Social[];
+  enableForm: boolean;
+};
+
 export const profile = data.profile;
+export const hero = data.hero;
 export const work = data.work;
 export const projects = data.projects as Project[];
+export const contact = data.contact as ContactContent;
