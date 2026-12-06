@@ -23,7 +23,8 @@
       "imageUrl": null,
       "imageAlt": "Gather concept: a clean workspace with Planned and In progress task columns.",
       "demoUrl": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "story": []
     },
     {
       "id": "forma",
@@ -35,7 +36,8 @@
       "imageUrl": null,
       "imageAlt": "Forma concept: a quiet storefront for everyday ceramic objects.",
       "demoUrl": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "story": []
     }
   ],
   "about": {

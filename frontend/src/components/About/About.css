@@ -1,9 +1,0 @@
-.about { border-top: 1px solid var(--color-line); padding-block: var(--section-space); }
-.about h2 { font-size: var(--font-size-section); font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; }
-.about__description { max-width: 49rem; margin-top: 2rem; color: var(--color-muted); }
-.about__skills { margin-top: 1.75rem; color: var(--color-muted); font-size: var(--font-size-small); }
-@media (max-width: 40rem) {
-  .about h2 { max-width: 18rem; font-weight: 600; }
-  .about__description { margin-top: 2rem; line-height: 1.65; }
-  .about__skills { margin-top: 2rem; line-height: 1.65; }
-}

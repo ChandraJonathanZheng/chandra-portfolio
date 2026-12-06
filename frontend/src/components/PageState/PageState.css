@@ -1,5 +1,0 @@
-.page-state { min-height: 70vh; padding-block: 6rem; }
-.page-state h1 { margin-block: 1rem; max-width: 44rem; font-size: var(--font-size-hero); line-height: 1.2; font-weight: 500; }
-.page-state p { color: var(--color-muted); }
-.page-state__label { font-size: var(--font-size-label); }
-.page-state button { margin-top: 2rem; padding: 0.75rem 1.5rem; color: var(--color-page); background: var(--color-ink); border: 0; border-radius: var(--radius); font-size: 1rem; }

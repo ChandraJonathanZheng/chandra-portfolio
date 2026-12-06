@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+}
+
+html, body { margin: 0; }
+
+/* page surface below the hero: matches the sky's horizon so the hero fades straight into it */
+:root { --surface: #ffffff; --ink: #0f1e3d; --muted: #4b5a73; --line: rgb(15 30 61 / 0.1); }
+.dark { --surface: #0b1226; --ink: #ffffff; --muted: rgb(255 255 255 / 0.68); --line: rgb(255 255 255 / 0.12); }
+.page-bg { background: var(--surface); color: var(--ink); }
+
+/* outer frame around project media, as in a photo mount */
+.card {
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgb(15 30 61 / 0.05), 0 18px 40px -28px rgb(15 30 61 / 0.4);
+}
+.dark .card { background: rgb(255 255 255 / 0.06); box-shadow: none; }
+
+/* project previews: sized in container units so the drawing scales with its card */
+.preview { container-type: size; }
+.preview__drawing { width: min(100cqw, 130cqh); padding: 8cqw; }
+.preview__window { background: #fff; color: #0f1e3d; border-radius: 1.6cqw; padding: 4.5cqw; box-shadow: 0 2cqw 6cqw -3cqw rgb(15 30 61 / 0.25); }
+.preview__bar { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 3.5cqw; border-bottom: 1px solid #e5e7eb; font-size: clamp(11px, 3cqw, 16px); }
+.preview__bar span:first-child { font-weight: 600; }
+.preview__bar span:last-child { color: #6b7280; }
+.preview__title { font-size: clamp(16px, 5cqw, 30px); font-weight: 600; letter-spacing: -0.02em; }
+.preview__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5cqw; margin-top: 4.5cqw; align-items: start; }
+.preview__column { border-radius: 1cqw; padding: 2.2cqw; }
+.preview__label, .preview__task { color: #6b7280; font-size: clamp(10px, 2.5cqw, 14px); line-height: 1.5; }
+.preview__task { margin-top: 1.6cqw; padding: 2.2cqw; border-radius: 0.8cqw; background: #fff; }
+.preview__tile { display: grid; place-items: center; height: 20cqw; border-radius: 1cqw; }
+.preview__vessel { width: 9cqw; height: 13cqw; border-radius: 2cqw 2cqw 5cqw 5cqw; background: #c9805b; }
+body { font-family: var(--font-sans); background: #e7f0fb; -webkit-font-smoothing: antialiased; }
+.dark body { background: #070b1a; }
+
+/* sky: deep blue at the top, washing to white at the horizon */
+.sky {
+  --horizon: #ffffff;
+  background: linear-gradient(180deg, #3f7fd9 0%, #5b95e2 35%, #8fb9ee 65%, #d6e6f8 88%, #ffffff 100%);
+}
+.dark .sky {
+  --horizon: #0b1226;
+  background: linear-gradient(180deg, #050a1c 0%, #0d1a3d 40%, #1b2f63 75%, #0b1226 100%);
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.28);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  box-shadow: 0 10px 30px -12px rgb(15 30 61 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+.dark .glass { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.14); }
+
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+  filter: blur(28px);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+.cloud--slow { animation-duration: 56s; animation-direction: alternate-reverse; }
+.dark .cloud { background: radial-gradient(closest-side, rgb(120 150 220 / 0.25), rgb(120 150 220 / 0)); }
+
+/* orbit: rings spin, tiles counter-spin so they stay upright */
+.orbit__ring { animation: spin 90s linear infinite; }
+.orbit__ring--outer { animation-duration: 130s; animation-direction: reverse; }
+.orbit__ring .orbit__tile { animation: spin 90s linear infinite reverse; }
+.orbit__ring--outer .orbit__tile { animation-duration: 130s; animation-direction: normal; }
+.orbit__ring > span { transform-origin: 0 0; }
+/* radii in container units: % in translateX would resolve against the tile, not the orbit */
+.orbit { container-type: inline-size; --r0: 24cqw; --r1: 39cqw; }
+
+.float { animation: float 6s ease-in-out infinite; }
+
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes drift { from { translate: -4% 0; } to { translate: 6% 2%; } }
+@keyframes float { 50% { translate: 0 -10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .orbit__ring, .orbit__tile, .float { animation: none !important; }
+}
