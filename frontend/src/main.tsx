@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Showcase } from "@/components/work/Showcase";
 import { Contact } from "@/components/contact/Contact";
 import { Experience } from "@/components/Experience";
+import { TechStack } from "@/components/TechStack";
 import { ProjectPage } from "@/components/work/ProjectPage";
 import { scrollToHash, usePath } from "@/lib/router";
 import "./index.css";
@@ -21,6 +22,7 @@ function App() {
       <Hero />
       <Showcase />
       <Experience />
+      <TechStack />
       <Contact />
     </main>
   );

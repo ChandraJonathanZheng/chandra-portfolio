@@ -49,6 +49,27 @@
       { "company": "SNS+", "role": "Backend Engineer", "start": "2014", "end": "2016" }
     ]
   },
+  "stack": {
+    "title": "Tech stack",
+    "items": [
+      { "name": "React", "icon": "react" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "HTML", "icon": "html" },
+      { "name": ".NET", "icon": "dotnet" },
+      { "name": "ASP.NET", "icon": null },
+      { "name": "C#", "icon": "csharp" },
+      { "name": "SQL Server", "icon": "sqlserver" },
+      { "name": "MySQL", "icon": "mysql" },
+      { "name": "PostgreSQL", "icon": "postgresql" },
+      { "name": "MariaDB", "icon": "mariadb" },
+      { "name": "Redis", "icon": "redis" },
+      { "name": "RabbitMQ", "icon": "rabbitmq" },
+      { "name": "Go", "icon": "go" },
+      { "name": "Linux", "icon": "linux" },
+      { "name": "Nginx", "icon": "nginx" },
+      { "name": "IIS", "icon": null }
+    ]
+  },
   "about": {
     "title": "A little about my approach",
     "description": "I care about the whole experience: how an interface feels, how data moves, and how a codebase grows. I like turning complex problems into software that is clear, dependable, and easy to use.",

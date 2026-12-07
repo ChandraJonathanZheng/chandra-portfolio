@@ -13,7 +13,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="page-bg scroll-mt-4 border-t border-[var(--line)] px-6 pt-16 pb-24 sm:px-14 sm:pt-20 lg:px-20">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
-          <h2 id="contact-title" className="text-[clamp(28px,3.2vw,44px)] leading-tight font-semibold tracking-[-0.03em]">
+          <h2 id="contact-title" className="px-rise text-[clamp(28px,3.2vw,44px)] leading-tight font-semibold tracking-[-0.03em]">
             {contact.title}
           </h2>
           {contact.email && (
@@ -22,7 +22,7 @@ export function Contact() {
             </p>
           )}
           {socials.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <ul className="px-rise mt-6 flex flex-wrap gap-2">
               {socials.map((s) => (
                 <li key={s.url}>
                   <a
@@ -41,7 +41,7 @@ export function Contact() {
           )}
         </div>
         {contact.enableForm && (
-          <div className="card relative p-6 sm:p-8">
+          <div className="px-drift card relative p-6 sm:p-8">
             <ContactForm />
           </div>
         )}

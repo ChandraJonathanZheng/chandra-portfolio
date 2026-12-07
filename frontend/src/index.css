@@ -84,6 +84,48 @@ body { font-family: var(--font-sans); background: #e7f0fb; -webkit-font-smoothin
 @keyframes drift { from { translate: -4% 0; } to { translate: 6% 2%; } }
 @keyframes float { 50% { translate: 0 -10px; } }
 
+/*
+ * Parallax, driven by scroll position in CSS (no scroll listeners).
+ * Each layer sets where it starts and ends (--px-from/--px-to) and, optionally, its opacity.
+ * Browsers without scroll timelines (Firefox today) and reduced-motion users get the static page.
+ * Uses `transform`, so it never fights Tailwind's `translate`/`scale` hover utilities.
+ */
+@keyframes px {
+  from { transform: translate3d(0, var(--px-from, 0px), 0); opacity: var(--px-opacity-from, 1); }
+  to { transform: translate3d(0, var(--px-to, 0px), 0); opacity: var(--px-opacity-to, 1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* hero: layers leave at different speeds as the page scrolls past it */
+    .px-hero-clouds, .px-hero-orbit, .px-hero-text {
+      animation: px linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 100vh;
+    }
+    .px-hero-clouds { --px-to: 35vh; }
+    .px-hero-orbit { --px-to: 18vh; }
+    .px-hero-text { --px-to: -6vh; --px-opacity-to: 0.2; }
+
+    /* media slides inside its frame, so it looks further away than the card */
+    .px-media { animation: px linear both; animation-timeline: view(); --px-from: -6%; --px-to: 6%; }
+
+    /* rises into place as it enters the screen */
+    .px-rise {
+      animation: px ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      --px-from: 48px;
+      --px-opacity-from: 0;
+    }
+
+    /* moves a little slower than the page */
+    .px-drift { animation: px linear both; animation-timeline: view(); --px-from: 40px; --px-to: -40px; }
+    @media (min-width: 48rem) {
+      .px-drift-md { animation: px linear both; animation-timeline: view(); --px-from: 64px; --px-to: -64px; }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cloud, .orbit__ring, .orbit__tile, .float { animation: none !important; }
 }

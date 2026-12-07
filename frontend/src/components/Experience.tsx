@@ -5,7 +5,7 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="page-bg scroll-mt-4 border-t border-[var(--line)] px-6 pt-16 pb-20 sm:px-14 sm:pt-20 lg:px-20">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <h2 id="experience-title" className="text-[clamp(28px,3.2vw,44px)] leading-tight font-semibold tracking-[-0.03em]">
+        <h2 id="experience-title" className="px-rise text-[clamp(28px,3.2vw,44px)] leading-tight font-semibold tracking-[-0.03em]">
           {experience.title}
         </h2>
         <ol className="relative">
@@ -22,10 +22,10 @@ export function Experience() {
                     (current ? "border-[#2563EB] bg-[#2563EB]" : "border-[var(--muted)] bg-[var(--surface)]")
                   }
                 />
-                <p className="text-[15px] text-[var(--muted)] tabular-nums max-sm:col-start-2">
+                <p className="px-rise text-[15px] text-[var(--muted)] tabular-nums max-sm:col-start-2">
                   {r.start}–{current ? "Present" : r.end}
                 </p>
-                <div className="max-sm:col-start-2 max-sm:mt-1">
+                <div className="px-rise max-sm:col-start-2 max-sm:mt-1">
                   <h3 className="text-[19px] leading-snug font-semibold tracking-[-0.01em]">{r.role}</h3>
                   <p className="mt-0.5 text-[16px] text-[var(--muted)]">{r.company}</p>
                 </div>

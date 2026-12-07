@@ -40,8 +40,10 @@ export function ProjectPage({ id }: { id: string }) {
             <p className="mt-5 max-w-[40ch] text-[clamp(18px,1.8vw,24px)] leading-snug text-[var(--muted)]">{project.description}</p>
 
             <div className="card mt-10 p-2.5 sm:mt-14">
-              <div className="aspect-[16/10] overflow-hidden rounded-[20px]">
-                <ProjectMedia project={project} />
+              <div className="relative aspect-[16/10] overflow-clip rounded-[20px]">
+                <div className="px-media absolute inset-x-0 -inset-y-[8%]">
+                  <ProjectMedia project={project} />
+                </div>
               </div>
             </div>
 
@@ -69,7 +71,7 @@ export function ProjectPage({ id }: { id: string }) {
               {project.story?.length ? (
                 <div className="grid max-w-[62ch] gap-12">
                   {project.story.map((section) => (
-                    <section key={section.heading}>
+                    <section key={section.heading} className="px-rise">
                       <h2 className="text-[clamp(22px,2.2vw,30px)] leading-tight font-semibold tracking-[-0.02em]">{section.heading}</h2>
                       {section.body.split(/\n{2,}/).map((para, i) => (
                         <p key={i} className="mt-4 text-[17px] leading-relaxed text-[var(--muted)]">{para}</p>

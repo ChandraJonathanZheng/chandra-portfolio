@@ -52,10 +52,12 @@ export function Hero() {
     <section className="sky relative isolate flex min-h-dvh flex-col overflow-hidden" aria-labelledby="hero-title">
       {/* clouds */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <span className="cloud left-[52%] top-[18%] h-[260px] w-[520px]" />
-        <span className="cloud cloud--slow left-[40%] top-[44%] h-[220px] w-[640px]" />
-        <span className="cloud left-[6%] top-[58%] h-[200px] w-[480px] opacity-60" />
-        <span className="cloud cloud--slow left-[70%] top-[64%] h-[240px] w-[420px]" />
+        <div className="px-hero-clouds absolute inset-0">
+          <span className="cloud left-[52%] top-[18%] h-[260px] w-[520px]" />
+          <span className="cloud cloud--slow left-[40%] top-[44%] h-[220px] w-[640px]" />
+          <span className="cloud left-[6%] top-[58%] h-[200px] w-[480px] opacity-60" />
+          <span className="cloud cloud--slow left-[70%] top-[64%] h-[240px] w-[420px]" />
+        </div>
         <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[var(--horizon)] to-transparent" />
       </div>
 
@@ -87,7 +89,7 @@ export function Hero() {
 
       {/* body */}
       <div id="top" className="relative grid flex-1 items-center gap-10 px-6 pt-10 pb-8 sm:px-14 lg:grid-cols-[1.1fr_1fr] lg:px-20">
-        <div className="relative z-10 text-white [text-shadow:0_2px_18px_rgba(15,30,61,0.28)]">
+        <div className="px-hero-text relative z-10 text-white [text-shadow:0_2px_18px_rgba(15,30,61,0.28)]">
           <p className="mb-2 text-[clamp(20px,2.2vw,30px)] font-medium">
             Hey, I'm <strong className="font-bold">{profile.firstName}</strong>
           </p>
@@ -106,7 +108,7 @@ export function Hero() {
 
 function Orbit() {
   return (
-    <div aria-hidden className="orbit relative mx-auto aspect-square w-full max-w-[560px] max-lg:max-w-[420px] max-lg:opacity-90">
+    <div aria-hidden className="px-hero-orbit orbit relative mx-auto aspect-square w-full max-w-[560px] max-lg:max-w-[420px] max-lg:opacity-90">
       <span className="absolute inset-[22%] rounded-full border border-white/25" />
       <span className="absolute inset-[4%] rounded-full border border-white/20" />
 
